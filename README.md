@@ -2,8 +2,7 @@
 
 **Bridging communication gaps through innovative technology**
 
-> ⚠️ **RESTRICTED ACCESS**: This project is proprietary and restricted to authorized project members only. See [License](#-license) section for details.
-
+> 🌍 Public Repository: This project is shared publicly for educational, research, and further development purposes.
 ASL Bridge is a comprehensive web application that enables real-time translation between American Sign Language (ASL) and spoken/written language. Built with Flask, MediaPipe, and modern web technologies, it provides an accessible platform for communication between Deaf and hearing communities.
 
 ---
@@ -17,9 +16,7 @@ ASL Bridge is a comprehensive web application that enables real-time translation
 - [Project Structure](#-project-structure)
 - [API Documentation](#-api-documentation)
 - [Architecture](#-architecture)
-- [Team](#-team)
 - [Troubleshooting](#-troubleshooting)
-- [License](#-license)
 
 ---
 
@@ -240,7 +237,6 @@ ASLTranslatorPractice/
 │
 ├── requirements.txt        # Python dependencies
 ├── README.md              # This file
-├── LICENSE                # MIT License
 └── Logo.png              # Application logo
 ```
 
@@ -524,16 +520,8 @@ User input (text/voice)
 ```
 
 ---
-
-## 👥 Team
-
-### Development Team
-
-- **Pallavi Kahandal** - Group Leader
-- **Prachi Ahire** - ML Engineer (Model Development)
-- **Prachi Nikam** - Frontend Developer (UI/UX Design)
-- **Sagar Pawar** - Backend Developer (API Integration)
-
+## Built By 
+**Mohit Bhole**
 ---
 
 ## 🔧 Troubleshooting
@@ -685,41 +673,17 @@ Instead of unreliable Web Speech API:
 - [ ] Real-time collaboration features
 
 ---
-
-## 📄 License
-
-**⚠️ RESTRICTED ACCESS - PROPRIETARY LICENSE**
-
-This project is **NOT open source**. Access and use are **restricted to authorized project members only**.
-
-### Authorized Project Members
-
-1. **Pallavi Kahandal** - Group Leader
-2. **Prachi Ahire** - ML Engineer
-3. **Prachi Nikam** - Frontend Developer
-4. **Sagar Pawar** - Backend Developer
-
-### License Terms
-
-- ✅ **Authorized Use**: Only the project members listed above may access and use this software
-- ❌ **No Redistribution**: This software may NOT be distributed, shared, or made public
-- ❌ **No Modification Rights**: Unauthorized modification is prohibited
-- 🔒 **Confidential**: Source code, models, and datasets are confidential
-
-**Unauthorized access, use, copying, modification, distribution, or disclosure is strictly prohibited.**
-
-See the [LICENSE](LICENSE) file for complete terms and conditions.
-
-**If you are not an authorized project member, you must immediately cease all use of this software.**
-
----
-
 ## 🙏 Acknowledgments
 
-- MediaPipe team for excellent computer vision tools
-- Bootstrap team for responsive UI framework
-- ASL community for inspiration and feedback
+This project builds upon and is inspired by several excellent open-source tools and community contributions:
 
+- **MediaPipe Team (Google)** – For providing robust and efficient computer vision models used for hand tracking, gesture recognition, object detection, and face landmarking.
+- **Tanmay Jivnani** – For open-source work on sign language recognition, which influenced and informed part of this project’s machine learning pipeline.
+  - Reference repository: https://github.com/tanmayJivnani/Sign-Language-to-Text-and-Speech.git
+- **Bootstrap Team** – For the responsive and accessible UI framework.
+- **ASL & Deaf Community** – For continuous inspiration to build inclusive communication technologies.
+
+All referenced work is credited appropriately, and this project respects the licenses and terms of the original authors.
 ---
 
 ## 📞 Support
@@ -728,8 +692,5 @@ For issues, questions, or contributions:
 1. Check the [Troubleshooting](#-troubleshooting) section
 2. Review browser console (F12) and Flask console for errors
 3. Open an issue on GitHub (if applicable)
-
 ---
-## Built By 
-**Mohit Bhole**
 **Made with ❤️ to bridge communication gaps**

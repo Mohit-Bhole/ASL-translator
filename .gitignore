@@ -1,0 +1,23 @@
+# Python bytecode (compiled files)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating System files
+Thumbs.db
+.DS_Store
+
+# Large Model files (if you want to keep them local only)
+# *.tflite
+# *.task
+# *.p

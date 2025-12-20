@@ -7,6 +7,20 @@ ASL Bridge is a comprehensive web application that enables real-time translation
 
 ---
 
+## Screenshots
+![Home-page](https://github.com/Mohit-Bhole/ASL-translator/blob/b0aea975aed1a438606bc22f5918846a9b8662f6/Screenshot%202025-12-07%20181025.png)
+![Prediction-page](https://github.com/Mohit-Bhole/ASL-translator/blob/fc11a82c17c69cbfe5125e7c22e8464e17d3b395/Screenshot%202025-12-20%20191952.png)
+![About-page](https://github.com/Mohit-Bhole/ASL-translator/blob/fc11a82c17c69cbfe5125e7c22e8464e17d3b395/Screenshot%202025-12-20%20191609.png)
+![More-uses-page](https://github.com/Mohit-Bhole/ASL-translator/blob/fc11a82c17c69cbfe5125e7c22e8464e17d3b395/Screenshot%202025-12-07%20181347.png)
+![Object-Detection](https://github.com/Mohit-Bhole/ASL-translator/blob/6958e377e3441616d25f34ad975e69f81f65ca4b/Screenshot%202025-12-20%20192551.png)
+![Face-Landmarking](https://github.com/Mohit-Bhole/ASL-translator/blob/6958e377e3441616d25f34ad975e69f81f65ca4b/Screenshot%202025-12-20%20192635.png)
+![Learn-ASL-Page](https://github.com/Mohit-Bhole/ASL-translator/blob/6958e377e3441616d25f34ad975e69f81f65ca4b/Screenshot%202025-12-07%20181259.png)
+![Text/Voice-To-ASL](https://github.com/Mohit-Bhole/ASL-translator/blob/6958e377e3441616d25f34ad975e69f81f65ca4b/Screenshot%202025-12-07%20181246.png)
+![ASL-To-Text-Page](https://github.com/Mohit-Bhole/ASL-translator/blob/6958e377e3441616d25f34ad975e69f81f65ca4b/Screenshot%202025-12-07%20181220.png)
+
+- I recommend seeing the website for yourself, each module is completely working, even if not shown in screenshots.
+---
+
 ## 📋 Table of Contents
 
 - [Features](#-features)

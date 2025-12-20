@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Uses - ASL Bridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="/logo" alt="ASL Bridge" height="40" class="me-2">
+                <span class="fw-bold">ASL Bridge</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/asl-to-text">ASL→Text</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/text-to-asl">Text→ASL</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/learn-asl">Learn ASL</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/more-uses">More Uses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">More Uses of ML Models</h1>
+        <p class="text-center text-muted mb-5">Explore additional capabilities of our AI models</p>
+
+        <!-- Model Selector - Bootstrap Dropdown (like MediaPipe Studio) -->
+        <div class="text-center mb-4">
+            <label for="modelSelector" class="form-label fw-bold me-3">Select Model:</label>
+            <select class="form-select form-select-lg d-inline-block" id="modelSelector" style="width: auto; min-width: 250px;">
+                <option value="object" selected>Object Detector</option>
+                <option value="face">Face Landmarker</option>
+            </select>
+        </div>
+
+        <!-- Object Detector Section -->
+        <div id="objectDetectorSection" class="demo-container">
+            <h3 class="mb-4"><i class="bi bi-bounding-box me-2"></i>Object Detector</h3>
+            <p class="mb-4">Detect and identify objects in real-time using your camera. This model can recognize various everyday objects.</p>
+            
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="camera-container" style="position: relative; width: 100%; max-width: 640px; margin: 0 auto;">
+                        <video id="objectVideo" autoplay playsinline style="width: 100%; height: auto; display: block;"></video>
+                        <canvas id="objectVideoOverlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10;"></canvas>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-primary btn-lg" id="objectCameraToggle">
+                            <i class="bi bi-camera-video me-2"></i>Start Camera
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="control-panel">
+                        <h5>Detected Objects:</h5>
+                        <div id="objectResults" class="mt-3">
+                            <p class="text-muted">No objects detected yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Face Landmarker Section -->
+        <div id="faceLandmarkerSection" class="demo-container" style="display: none;">
+            <h3 class="mb-4"><i class="bi bi-person me-2"></i>Face Landmarker</h3>
+            <p class="mb-4">Detect facial landmarks and analyze facial expressions in real-time.</p>
+            
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="camera-container" style="position: relative; width: 100%; max-width: 640px; margin: 0 auto;">
+                        <video id="faceVideo" autoplay playsinline style="width: 100%; height: auto; display: block;"></video>
+                        <canvas id="faceVideoOverlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10;"></canvas>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-primary btn-lg" id="faceCameraToggle">
+                            <i class="bi bi-camera-video me-2"></i>Start Camera
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="control-panel">
+                        <h5>Face Analysis:</h5>
+                        <div id="faceResults" class="mt-3">
+                            <p class="text-muted">No face detected yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Section -->
+        <div class="mt-5">
+            <h3>About These Models</h3>
+            <div class="row g-4 mt-3">
+                <div class="col-md-6">
+                    <div class="feature-card p-4">
+                        <h5><i class="bi bi-bounding-box text-primary me-2"></i>Object Detector</h5>
+                        <p>The Object Detector uses MediaPipe's EfficientDet model to identify and locate objects in images. It can detect various categories of everyday objects with high accuracy.</p>
+                        <ul>
+                            <li>Real-time object detection</li>
+                            <li>Multiple object recognition</li>
+                            <li>Bounding box visualization</li>
+                            <li>Confidence scores</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card p-4">
+                        <h5><i class="bi bi-person text-primary me-2"></i>Face Landmarker</h5>
+                        <p>The Face Landmarker detects facial landmarks and can analyze facial expressions, head pose, and other facial features. It's useful for face analysis and AR applications.</p>
+                        <ul>
+                            <li>468 facial landmarks</li>
+                            <li>Face mesh visualization</li>
+                            <li>Expression analysis</li>
+                            <li>Head pose estimation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/more_uses.js"></script>
+</body>
+</html>
+

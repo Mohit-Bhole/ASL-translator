@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASL to Text/Voice - ASL Bridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="/logo" alt="ASL Bridge" height="40" class="me-2">
+                <span class="fw-bold">ASL Bridge</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/asl-to-text">ASL→Text</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/text-to-asl">Text→ASL</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/learn-asl">Learn ASL</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/more-uses">More Uses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">ASL to Text/Voice Translator</h1>
+        <p class="text-center text-muted mb-5">Perform hand signs in front of your camera to see them converted to text and speech</p>
+
+        <div class="row">
+            <!-- Camera Feed -->
+            <div class="col-lg-8 mb-4">
+                <div class="camera-container" style="position: relative;">
+                    <video id="videoElement" autoplay playsinline style="width: 100%; height: auto; display: block;"></video>
+                    <canvas id="videoOverlayCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+                    <div class="prediction-overlay" id="predictionOverlay">N/A</div>
+                </div>
+                
+                <!-- Model Selector -->
+                <div class="model-selector mt-3">
+                    <label class="form-label fw-bold">Select Model:</label>
+                    <select class="form-select" id="modelSelector">
+                        <option value="asl">ASL Model (A-Z, 0-9, Space, Period)</option>
+                        <option value="gesture">Gesture Recognizer (👍 👎 ✌️ ☝️ ✊ 👋 🤟)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Controls and Text Display -->
+            <div class="col-lg-4">
+                <div class="control-panel">
+                    <!-- Text Display -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Current Word:</label>
+                        <div class="text-display" id="currentWord">N/A</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Sentence:</label>
+                        <textarea class="form-control text-display" id="sentenceText" rows="5" readonly></textarea>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-lg" id="cameraToggle">
+                            <i class="bi bi-camera-video me-2"></i>Start Camera
+                        </button>
+                        <button class="btn btn-success btn-lg" id="speakButton" disabled>
+                            <i class="bi bi-volume-up me-2"></i>Speak Sentence
+                        </button>
+                        <button class="btn btn-warning btn-lg" id="resetButton">
+                            <i class="bi bi-arrow-clockwise me-2"></i>Reset
+                        </button>
+                    </div>
+
+                    <!-- Live Translate Toggle -->
+                    <div class="form-check form-switch mt-4">
+                        <input class="form-check-input" type="checkbox" id="liveTranslateToggle" checked>
+                        <label class="form-check-label" for="liveTranslateToggle">
+                            <strong>Live Translate</strong> - Auto-speak completed words
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permission Notice -->
+    <div class="modal fade" id="permissionNoticeModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark">
+                <div class="modal-header">
+                    <h5 class="modal-title">Camera Access Required</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Important:</strong> This page requires camera access to translate ASL signs.</p>
+                    <ul>
+                        <li>Make sure you're accessing via <code>http://localhost:5000</code></li>
+                        <li>When you click "Start Camera", allow camera permissions when prompted</li>
+                        <li>If no prompt appears, check browser settings (lock icon in address bar)</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got it!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/asl_to_text.js"></script>
+    <script>
+        // Show permission notice on first visit
+        if (!sessionStorage.getItem('permissionNoticeShown')) {
+            const modal = new bootstrap.Modal(document.getElementById('permissionNoticeModal'));
+            modal.show();
+            sessionStorage.setItem('permissionNoticeShown', 'true');
+        }
+    </script>
+</body>
+</html>
+

@@ -9,7 +9,7 @@ ASL Bridge is a comprehensive web application that enables real-time translation
 
 ## Screenshots
 ![Home-page](https://github.com/Mohit-Bhole/ASL-translator/blob/b0aea975aed1a438606bc22f5918846a9b8662f6/Screenshot%202025-12-07%20181025.png)
-![Prediction-page](https://github.com/Mohit-Bhole/ASL-translator/blob/fc11a82c17c69cbfe5125e7c22e8464e17d3b395/Screenshot%202025-12-20%20191952.png)
+![Prediction-page](https://github.com/Mohit-Bhole/ASL-translator/blob/829b4f3efb624059d0ae4c16866bdf9c9b817e51/file_000000007e1c82119083cc7b423503c0.png)
 ![About-page](https://github.com/Mohit-Bhole/ASL-translator/blob/fc11a82c17c69cbfe5125e7c22e8464e17d3b395/Screenshot%202025-12-20%20191609.png)
 ![More-uses-page](https://github.com/Mohit-Bhole/ASL-translator/blob/fc11a82c17c69cbfe5125e7c22e8464e17d3b395/Screenshot%202025-12-07%20181347.png)
 ![Object-Detection](https://github.com/Mohit-Bhole/ASL-translator/blob/6958e377e3441616d25f34ad975e69f81f65ca4b/Screenshot%202025-12-20%20192551.png)
